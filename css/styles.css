@@ -933,3 +933,10 @@ footer.ft .wrap{display:block}
 .tk-eyebrow{font-size:15px !important;font-weight:500 !important;color:#fff !important}
 .tk-grid small,.tk-stub small{font-size:13px !important;font-weight:500 !important;color:#8b8e94 !important}
 .tk-note{font-size:14px !important;font-weight:400 !important;color:#a3a6ab !important}
+/* Pase: colorimetría con acentos naranja */
+.tk{background:radial-gradient(ellipse 70% 90% at 0% 100%,rgba(242,106,27,.16),transparent 60%),radial-gradient(ellipse 50% 60% at 100% 0%,rgba(242,106,27,.08),transparent 70%),linear-gradient(180deg,#131315,#0d0d0f) !important;border-color:#2a2b2f !important}
+.tk-ghost{color:rgba(242,106,27,.07) !important}
+.tk-eyebrow{color:var(--orange) !important}
+.tk-grid div:last-child b{color:var(--orange)}
+.tk-cut{border-color:rgba(242,106,27,.35) !important}
+.tk-stub .qr{box-shadow:0 0 0 1px rgba(242,106,27,.35),0 12px 30px rgba(242,106,27,.12)}
