@@ -856,3 +856,8 @@ footer.ft .wrap{display:block}
 .save b{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:20px;text-transform:uppercase;letter-spacing:.04em;color:var(--orange)}
 .scard.orange .save s{color:rgba(20,8,0,.55)}
 .scard.orange .save b{color:#140800}
+/* Tarjeta naranja (1 año): textos secundarios en blanco */
+.scard.orange .desc,.scard.orange li,.scard.orange .per{color:#fff !important}
+.scard.orange li::before{background:#fff !important}
+.scard.orange .save b{color:#fff !important}
+.scard.orange .save s{color:rgba(255,255,255,.7) !important}
