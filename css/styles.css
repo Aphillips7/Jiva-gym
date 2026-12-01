@@ -861,3 +861,7 @@ footer.ft .wrap{display:block}
 .scard.orange li::before{background:#fff !important}
 .scard.orange .save b{color:#fff !important}
 .scard.orange .save s{color:rgba(255,255,255,.7) !important}
+.scard.orange li::before{background:#140800 !important}
+.scard.orange .per{color:#140800 !important}
+.scard.orange .save b{color:#140800 !important}
+.scard.orange .save s{color:rgba(20,8,0,.6) !important}
