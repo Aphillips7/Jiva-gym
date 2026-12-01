@@ -913,3 +913,8 @@ footer.ft .wrap{display:block}
 .tk-link svg{width:16px;height:16px;color:var(--orange)}
 .tk-link span{color:var(--orange)}
 @media(prefers-reduced-motion:reduce){#pase .ticket.show{animation:none}}
+/* Negro más suave en formulario y pase */
+.pase-card{background:linear-gradient(180deg,#111113,#0d0d0f) !important;border-color:#232428 !important}
+.tk{background:linear-gradient(180deg,#111113,#0d0d0f) !important}
+/* Autocompletar del navegador sin fondo azul */
+.pase-card input:-webkit-autofill,.pase-card input:-webkit-autofill:hover,.pase-card input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 1000px #222326 inset;caret-color:#fff;transition:background-color 9999s ease-out}
