@@ -928,3 +928,8 @@ footer.ft .wrap{display:block}
 .toast-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform-origin:left;transform:scaleX(0)}
 .toast.show .toast-bar{animation:toastBar 4.2s linear forwards}
 @keyframes toastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* Pase: textos secundarios con el mismo estilo de la web (Inter Tight, sin mayúsculas) */
+.tk-eyebrow,.tk-grid small,.tk-stub small,.tk-note{font-family:"Inter Tight",sans-serif !important;text-transform:none !important;letter-spacing:-.005em !important}
+.tk-eyebrow{font-size:15px !important;font-weight:500 !important;color:#fff !important}
+.tk-grid small,.tk-stub small{font-size:13px !important;font-weight:500 !important;color:#8b8e94 !important}
+.tk-note{font-size:14px !important;font-weight:400 !important;color:#a3a6ab !important}
