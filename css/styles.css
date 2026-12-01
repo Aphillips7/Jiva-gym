@@ -918,3 +918,13 @@ footer.ft .wrap{display:block}
 .tk{background:linear-gradient(180deg,#111113,#0d0d0f) !important}
 /* Autocompletar del navegador sin fondo azul */
 .pase-card input:-webkit-autofill,.pase-card input:-webkit-autofill:hover,.pase-card input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 1000px #222326 inset;caret-color:#fff;transition:background-color 9999s ease-out}
+
+/* Aviso de pase listo: discreto, abajo, con barra de tiempo */
+.toast{top:auto !important;bottom:22px;width:auto !important;min-width:280px;max-width:min(420px,92vw);background:rgba(20,20,22,.96) !important;border:1px solid #26272b !important;border-radius:12px !important;padding:14px 18px 16px !important;gap:14px !important;transform:translate(-50%,20px) !important;overflow:hidden;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.toast.show{transform:translate(-50%,0) !important}
+.toast .ic{width:30px !important;height:30px !important;flex:0 0 30px !important;padding:6px;border-radius:50% !important;background:none !important;border:1.5px solid var(--orange);color:var(--orange) !important}
+.toast b{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:19px !important;text-transform:uppercase;letter-spacing:.02em;line-height:1;color:#fff}
+.toast span{display:block;margin-top:4px;font-family:"Inter Tight",sans-serif;font-size:13.5px !important;color:#a3a6ab !important}
+.toast-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+.toast.show .toast-bar{animation:toastBar 4.2s linear forwards}
+@keyframes toastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}

@@ -330,7 +330,7 @@
 
   // ---------- Toast ----------
   var toast=document.getElementById('toast'), tt;
-  function notify(t,s){ document.getElementById('toastT').textContent=t; document.getElementById('toastS').textContent=s; toast.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('show')},4200); }
+  function notify(t,s){ document.getElementById('toastT').textContent=t; document.getElementById('toastS').textContent=s; toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('show')},4200); }
 
   // ---------- Pass form ----------
   var form=document.getElementById('passForm');
@@ -361,7 +361,7 @@
     var t=document.getElementById('ticket'); t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
     leads.unshift({name:name,phone:phoneFmt,when:dayTxt+' · '+time,goal:document.getElementById('fGoal').value,code:code,at:new Date().toISOString(),st:0});
     save(); render(0);
-    setTimeout(function(){ notify('¡Listo, '+name.split(' ')[0]+'!', 'Tu pase '+code+' está listo · '+dayTxt); },600);
+    setTimeout(function(){ notify('¡Listo, '+name.split(' ')[0]+'!', 'Tu pase está listo · Te esperamos '+dayTxt.toLowerCase()); },600);
     t.scrollIntoView({behavior:'smooth',block:'center'});
   });
 
