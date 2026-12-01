@@ -865,3 +865,9 @@ footer.ft .wrap{display:block}
 .scard.orange .per{color:#140800 !important}
 .scard.orange .save b{color:#140800 !important}
 .scard.orange .save s{color:rgba(20,8,0,.6) !important}
+/* Horario simétrico: mismo tamaño y guiones alineados */
+#horario .sched b,#horario .sched .park b{font-size:clamp(30px,3.6vw,48px) !important;display:grid;grid-template-columns:2.9em .9em 2.9em;align-items:baseline;white-space:nowrap}
+#horario .sched b em{font-style:normal;text-align:right}
+#horario .sched b em:last-child{text-align:left}
+#horario .sched b i{text-align:center;margin:0 !important}
+#horario .sched div{align-items:center !important}
