@@ -344,9 +344,13 @@
     var code='JIVA-'+(1000+Math.floor(Math.random()*9000));
     var dayTxt=sel.options[sel.selectedIndex].textContent, time=document.getElementById('fTime').value.split(' (')[0];
     var phoneFmt=phone.slice(0,4)+'-'+phone.slice(4);
+    var goal=document.getElementById('fGoal').value;
     document.getElementById('tName').textContent=name;
-    document.getElementById('tCode').innerHTML='<span class="jv">JIVA</span>'+code.slice(4);
-    document.getElementById('tWhen').textContent=dayTxt+' · '+time;
+    document.getElementById('tCode').innerHTML='JIVA<span>'+code.slice(4)+'</span>';
+    document.getElementById('tDay').textContent=dayTxt;
+    document.getElementById('tTime').textContent=time;
+    document.getElementById('tGoal').textContent=goal;
+    window.__jivaPass={name:name,code:code,day:dayTxt,time:time,goal:goal};
     var qr=document.getElementById('qr'); qr.innerHTML='';
     var payload='JIVA:'+code+':'+phone+':'+sel.value;
     if(window.QRCode){ new QRCode(qr,{text:payload,width:240,height:240,colorDark:'#0B0B0C',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M}); }
@@ -359,5 +363,41 @@
     save(); render(0);
     setTimeout(function(){ notify('¡Listo, '+name.split(' ')[0]+'!', 'Tu pase '+code+' está listo · '+dayTxt); },600);
     t.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  // ---------- Guardar el pase como imagen ----------
+  var saveBtn=document.getElementById('tSave');
+  if(saveBtn) saveBtn.addEventListener('click',function(){
+    var d=window.__jivaPass; if(!d) return;
+    var W=1080,H=1500,c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d');
+    var O='#F26A1B';
+    x.fillStyle='#0B0B0C'; x.fillRect(0,0,W,H);
+    x.fillStyle=O; x.fillRect(0,0,W,12);
+    
+    x.save(); x.globalAlpha=.05; x.fillStyle='#fff'; x.font='extra-condensed 900 560px Archivo, Impact, sans-serif'; x.fillText('JIVA',560,700); x.restore();
+    x.fillStyle=O; x.font='600 30px "Inter Tight", sans-serif'; x.fillText('PASE DE PRUEBA · 1 VISITA GRATIS',80,120);
+    x.fillStyle='#fff'; x.font='extra-condensed 900 64px Archivo, Impact, sans-serif'; x.fillText('JIVA',80,210); var jw=x.measureText('JIVA ').width; x.fillStyle=O; x.fillText('GYM',80+jw,210);
+    x.fillStyle='#fff'; var fs=120; x.font='extra-condensed 900 '+fs+'px Archivo, Impact, sans-serif';
+    var nm=d.name.toUpperCase(); while(x.measureText(nm).width>W-160 && fs>60){ fs-=6; x.font='extra-condensed 900 '+fs+'px Archivo, Impact, sans-serif'; }
+    x.fillText(nm,80,380);
+    var cols=[['DÍA',d.day],['HORA',d.time],['META',d.goal]], cw=(W-160)/3;
+    cols.forEach(function(k,i){ var cx=80+i*cw; x.fillStyle='#8b8e94'; x.font='600 26px "Inter Tight", sans-serif'; x.fillText(k[0],cx,480);
+      x.fillStyle='#fff'; x.font='extra-condensed 900 44px Archivo, Impact, sans-serif'; var v=k[1]; while(x.measureText(v).width>cw-24 && v.length>3) v=v.slice(0,-2)+'…'; x.fillText(v,cx,535); });
+    // perforación
+    x.fillStyle='#000'; x.strokeStyle='#2a2c30'; x.lineWidth=3; x.setLineDash([14,12]); x.beginPath(); x.moveTo(70,640); x.lineTo(W-70,640); x.stroke(); x.setLineDash([]);
+    x.fillStyle='#1b1c1f'; x.beginPath(); x.arc(0,640,36,0,7); x.fill(); x.beginPath(); x.arc(W,640,36,0,7); x.fill();
+    // QR
+    var src=document.querySelector('#qr canvas')||document.querySelector('#qr img');
+    var qs=560, qx=(W-qs)/2, qy=720; x.fillStyle='#fff'; x.beginPath(); if(x.roundRect){x.roundRect(qx-30,qy-30,qs+60,qs+60,24);}else{x.rect(qx-30,qy-30,qs+60,qs+60);} x.fill();
+    if(src){ try{ x.imageSmoothingEnabled=false; x.drawImage(src,qx,qy,qs,qs); }catch(e){} }
+    x.textAlign='center'; x.fillStyle='#8b8e94'; x.font='600 26px "Inter Tight", sans-serif'; x.fillText('CÓDIGO',W/2,1380);
+    x.font='extra-condensed 900 72px Archivo, Impact, sans-serif'; var a='JIVA-', bb=d.code.slice(5), tw=x.measureText(a+bb).width; x.textAlign='left';
+    x.fillStyle='#fff'; x.fillText(a,W/2-tw/2,1450); x.fillStyle=O; x.fillText(bb,W/2-tw/2+x.measureText(a).width,1450);
+    c.toBlob(function(blob){
+      var fname='pase-jiva-'+d.code+'.png';
+      try{ var file=new File([blob],fname,{type:'image/png'});
+        if(navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'Mi pase Jiva Gym'}).catch(function(){}); return; } }catch(e){}
+      var u=URL.createObjectURL(blob), l=document.createElement('a'); l.href=u; l.download=fname; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){URL.revokeObjectURL(u)},4000);
+    },'image/png');
   });
 })();

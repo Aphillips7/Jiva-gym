@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="assets/logo/jiva-gym-logo-horizontal.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=9e6aa3fc">
+<link rel="stylesheet" href="css/styles.css?v=6a7c8813">
 </head>
 <body>
 
@@ -316,14 +316,31 @@
       </form>
       <div class="pass-empty" id="passEmpty" hidden></div>
         <div class="ticket" id="ticket">
-          <div class="top"><b>Pase de prueba</b><span style="font-weight:900"><span style="color:#fff">JIVA</span> GYM</span></div>
-          <div class="body">
-            <div class="qr" id="qr"></div>
-            <div><div class="who" id="tName"></div><div class="code" id="tCode"></div><div class="meta" id="tWhen"></div><div class="meta">Válido para 1 visita · Presenta este código en recepción</div></div>
+          <div class="tk">
+            <div class="tk-main">
+              <div class="tk-ghost" aria-hidden="true">JIVA</div>
+              <div class="tk-head"><span class="tk-eyebrow">Pase de prueba gratis</span><img class="tk-logo" src="assets/logo/jiva-gym-logo-horizontal.svg" alt="Jiva Gym"></div>
+              <div class="tk-who" id="tName"></div>
+              <div class="tk-grid">
+                <div><small>Día</small><b id="tDay"></b></div>
+                <div><small>Hora</small><b id="tTime"></b></div>
+                <div><small>Meta</small><b id="tGoal"></b></div>
+              </div>
+              <p class="tk-note">Presenta este pase en recepción</p>
+            </div>
+            <div class="tk-cut" aria-hidden="true"><i></i><i></i></div>
+            <div class="tk-stub">
+              <div class="qr" id="qr"></div>
+              <small>Código</small>
+              <div class="tk-code" id="tCode"></div>
+            </div>
           </div>
-          <div class="foot">
-            <a class="btn btn-primary" id="tWa" href="#" target="_blank" rel="noopener">Enviar a Jiva por WhatsApp</a>
-            <a class="btn btn-ghost" href="#horario">Cómo llegar</a>
+          <div class="tk-actions">
+            <a class="btn btn-primary tk-wa" id="tWa" href="#" target="_blank" rel="noopener">Enviar a Jiva por WhatsApp</a>
+            <div class="tk-row">
+              <button type="button" class="tk-link" id="tSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Guardar imagen</button>
+              <a class="tk-link" href="#horario">Cómo llegar <span>↗</span></a>
+            </div>
           </div>
         </div>
     </div>
@@ -389,6 +406,6 @@
 <div class="toast" id="toast"><div class="ic">⚡</div><div><b id="toastT"></b><span id="toastS"></span></div></div>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/main.js?v=f05b19c1"></script>
+<script src="js/main.js?v=a15c2532"></script>
 </body>
 </html>
