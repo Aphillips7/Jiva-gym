@@ -46,4 +46,4 @@ Mientras `LEADS_URL` esté vacío, la web funciona igual y no envía nada.
 
 ## Vista previa al compartir
 
-`assets/img/og-jiva-logo.jpg` (1200×630) es la imagen que aparece al mandar el link por WhatsApp, Facebook o Instagram.
+`assets/img/og-jiva-recepcion.jpg` (1200×630) es la imagen que aparece al mandar el link por WhatsApp, Facebook o Instagram.
