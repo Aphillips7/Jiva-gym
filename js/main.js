@@ -74,24 +74,13 @@
     }
     h.textContent=''; h.setAttribute('aria-live','off');
     var els=words.map(function(t){var w=build(t);h.appendChild(w);return w;});
-    var cur=0, tA, tB, tNext;
-    var bar=document.createElement('span'); bar.className='rwipe'; h.appendChild(bar);
-    function show(n){ els.forEach(function(w,i){ if(i!==n) w.classList.remove('in'); }); void els[n].offsetWidth; els[n].classList.add('in'); }
-    function go(n){
-      var prev=cur; cur=n; clearTimeout(tA); clearTimeout(tB);
-      var wp=els[prev].getBoundingClientRect(), wn=els[n].getBoundingClientRect(), hb=h.getBoundingClientRect();
-      var w=Math.max(wp.width,wn.width), top=Math.min(wp.top,wn.top)-hb.top, bot=Math.max(wp.bottom,wn.bottom)-hb.top;
-      bar.style.width=w+'px'; bar.style.top=top+'px'; bar.style.height=(bot-top)+'px';
-      bar.className='rwipe cover';
-      tA=setTimeout(function(){
-        els.forEach(function(x){ x.classList.add('snap'); x.classList.remove('in'); });
-        void h.offsetWidth; els.forEach(function(x){ x.classList.remove('snap'); });
-        bar.className='rwipe reveal'; show(cur);
-        tB=setTimeout(function(){ bar.className='rwipe'; }, 700);
-      }, 480);
-    }
+    var cur=0, tA, tNext;
+    function show(n){ els.forEach(function(w,i){ if(i!==n) w.classList.remove('in','struck'); }); void els[n].offsetWidth; els[n].classList.add('in');
+      clearTimeout(tA); tA=setTimeout(function(){ els[n].classList.add('struck'); }, 900+els[n].querySelectorAll('.rc').length*28); }
+    function go(n){ var prev=els[cur]; prev.classList.add('out'); cur=n;
+      setTimeout(function(){ prev.classList.add('snap'); prev.classList.remove('in','out','struck'); void prev.offsetWidth; prev.classList.remove('snap'); show(cur); },420); }
     var reduceH=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function next(){ clearTimeout(tNext); if(reduceH) return; tNext=setTimeout(function(){ if(!document.hidden) go((cur+1)%els.length); next(); }, 3800); }
+    function next(){ clearTimeout(tNext); if(reduceH){ show(els.length-1); return; } tNext=setTimeout(function(){ if(!document.hidden) go((cur+1)%els.length); next(); }, 3400); }
     var rolled=false; function startRoll(){ if(rolled) return; rolled=true; setTimeout(function(){ show(0); next(); },200); }
     if(document.getElementById('intro').classList.contains('done')) startRoll(); else document.addEventListener('introdone',startRoll);
     document.addEventListener('visibilitychange',function(){ if(!document.hidden){ show(cur); next(); } });

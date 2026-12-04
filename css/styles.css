@@ -958,3 +958,23 @@ a.cl{display:inline-flex !important;align-items:center;gap:10px}a.cl .ci{width:1
 .scat-go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(20px,1.8vw,26px);letter-spacing:.01em;color:#0a0203;border-bottom:3px solid var(--orange);padding-bottom:4px}
 .scat-go svg{width:.85em;height:.85em;color:var(--orange);transition:transform .3s}
 .scat:hover .scat-go svg{transform:translate(3px,-3px)}
+/* Portada en computadora: video horizontal a pantalla completa (tres tomas) */
+@media(min-width:860px){
+  .hero-photo{left:0 !important;right:0 !important;width:100% !important;-webkit-mask-image:none !important;mask-image:none !important}
+  .hero-photo .hero-vd{object-position:50% 50%;filter:none}
+  .hero-photo::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.52);pointer-events:none}
+}
+/* Portada: "Sé más fuerte que" + excusa tachada (identidad propia de Jiva) */
+#hero .watermark{display:none !important}
+.hero-pre{margin:0 0 .1em;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.9;color:#fff;font-size:clamp(30px,8.4vw,46px);letter-spacing:.005em}
+@media(min-width:860px){.hero-pre{font-size:clamp(44px,4.4vw,72px)}}
+#hero h1.roll .rw{position:relative}
+#hero h1.roll .rw .rwd:last-child .rc:last-child{color:inherit}
+#hero h1.roll .rc{color:#fff}
+#hero h1.roll .rw::after{content:"";position:absolute;left:-.04em;right:-.04em;top:54%;height:.1em;background:var(--orange);transform:scaleX(0);transform-origin:left center;transition:transform .55s cubic-bezier(.77,0,.18,1);pointer-events:none}
+#hero h1.roll .rw.struck::after{transform:scaleX(1)}
+#hero h1.roll .rw.struck .rc{color:rgba(255,255,255,.42);transition:color .45s ease .15s,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease,opacity .5s ease}
+#hero h1.roll .rw.out::after{transform:scaleX(0);transform-origin:right center;transition:transform .35s ease}
+#hero h1.roll .rw.snap::after{transition:none}
+#hero h1.roll .rw{justify-self:start;width:max-content;max-width:100%}
+#hero h1.roll .rw.struck .rc,#hero h1.roll .rw.struck .rwd:last-child .rc:last-child{color:rgba(255,255,255,.42)}
