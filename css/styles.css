@@ -954,9 +954,4 @@ html.cm-open,html.cm-open body{overflow:hidden}
 @media(max-width:859px){.hz-media .loc-photo{left:-14px !important;bottom:-56px !important;width:42% !important}.hz-media{margin-bottom:56px}}
 a.cl{display:inline-flex !important;align-items:center;gap:10px}a.cl .ci{width:18px;height:18px;flex:none;color:var(--orange)}
 .tk-actions{position:relative;z-index:3}.tk-wa,.tk-wa:hover,.tk-wa:active{background:var(--orange) !important;background-image:none !important;box-shadow:none !important}
-.hz-go+.hz-rev{margin-left:26px}
-.hz-rev{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:"Inter Tight",sans-serif;font-size:15px;font-weight:500;color:#c9cbcf;text-decoration:none;padding:6px 0}
-.hz-rev svg{width:16px;height:16px;color:var(--orange)}
-.hz-rev:hover{color:#fff}
-@media(max-width:700px){.hz-go+.hz-rev{margin-left:0;display:flex;margin-top:18px}}
 .fcard:hover{transform:none}
