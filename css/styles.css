@@ -940,3 +940,28 @@ footer.ft .wrap{display:block}
 .tk-grid div:last-child b{color:var(--orange)}
 .tk-cut{border-color:rgba(242,106,27,.35) !important}
 .tk-stub .qr{box-shadow:0 0 0 1px rgba(242,106,27,.35),0 12px 30px rgba(242,106,27,.12)}
+/* Pase: opción C (gris carbón con hexágonos) y nombre en una línea */
+.tk{background:#121315 !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16.17V48.5L28 64.67 0 48.5V16.17zM28 64.67V97' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2'/%3E%3C/svg%3E") !important;border-color:#26272b !important}
+.tk::before{height:4px}
+.tk-ghost{display:none}
+.tk-eyebrow{color:var(--orange) !important}
+.tk-grid div:last-child b{color:#fff}
+.tk-cut{border-color:#2f3034 !important}
+.tk-stub .qr{box-shadow:none}
+.tk-who{font-size:clamp(26px,6.2cqi,40px) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:14px !important}
+.tk-grid{margin-top:16px !important}
+/* Pase: mismo formato horizontal en celular (QR a la derecha), tamaños proporcionales */
+.tk{grid-template-columns:1fr auto auto !important}
+.tk-cut{height:auto !important;border-top:0 !important;border-left:2px dashed #2f3034 !important;margin:14px 0 !important;width:0 !important}
+.tk-cut i:first-child{left:-15px !important;top:-29px !important}
+.tk-cut i:last-child{left:-15px !important;right:auto !important;top:auto !important;bottom:-29px !important}
+.tk-main{padding:clamp(14px,4.6cqi,26px) clamp(14px,4.6cqi,26px) clamp(12px,4cqi,22px) !important}
+.tk-stub{justify-content:center !important;padding:clamp(12px,4cqi,24px) clamp(12px,4.2cqi,26px) !important}
+.tk-stub .qr{width:clamp(84px,27cqi,156px) !important;height:clamp(84px,27cqi,156px) !important;padding:clamp(5px,1.6cqi,10px) !important;border-radius:clamp(8px,2cqi,12px) !important}
+.tk-eyebrow{font-size:clamp(11.5px,2.8cqi,15px) !important}
+.tk-logo{height:clamp(10px,2.6cqi,16px) !important}
+.tk-who{font-size:clamp(20px,6.4cqi,40px) !important;margin-top:clamp(8px,2.6cqi,14px) !important}
+.tk-grid{gap:4px clamp(10px,3.4cqi,22px) !important;margin-top:clamp(8px,2.8cqi,16px) !important}
+.tk-grid small{font-size:clamp(10.5px,2.4cqi,13px) !important;margin-bottom:2px !important}
+.tk-grid b{font-size:clamp(13px,3.2cqi,16px) !important}
+.tk-note{font-size:clamp(10.5px,2.5cqi,14px) !important;margin-top:clamp(8px,2.6cqi,16px) !important}
