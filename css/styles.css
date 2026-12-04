@@ -1125,3 +1125,6 @@ html.cm-open,html.cm-open body{overflow:hidden}
 .mf-in{display:flex;flex-direction:column;align-items:center;gap:10px;color:#a3a6ab;font-family:"Inter Tight",sans-serif;font-size:15px}
 .mf-in svg{width:34px;height:34px;color:var(--orange)}
 .mf-in b{font-weight:500;color:#fff}
+/* Foto del local: más a la izquierda y más baja para no tapar el mapa */
+.hz-media .loc-photo{left:-90px !important;bottom:-44px !important;width:38% !important}
+@media(max-width:859px){.hz-media .loc-photo{left:-14px !important;bottom:-56px !important;width:42% !important}.hz-media{margin-bottom:56px}}
