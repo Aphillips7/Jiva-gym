@@ -965,3 +965,5 @@ footer.ft .wrap{display:block}
 .tk-grid small{font-size:clamp(10.5px,2.4cqi,13px) !important;margin-bottom:2px !important}
 .tk-grid b{font-size:clamp(13px,3.2cqi,16px) !important}
 .tk-note{font-size:clamp(10.5px,2.5cqi,14px) !important;margin-top:clamp(8px,2.6cqi,16px) !important}
+/* Pase: negro puro con hexágonos blancos */
+.tk{background-color:#000 !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16.17V48.5L28 64.67 0 48.5V16.17zM28 64.67V97' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='2'/%3E%3C/svg%3E") !important;border-color:#222327 !important}

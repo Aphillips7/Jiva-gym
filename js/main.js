@@ -372,7 +372,7 @@
     var d=window.__jivaPass; if(!d) return;
     var W=1080,H=1400,c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d');
     var O='#F26A1B';
-    x.fillStyle='#121315'; x.fillRect(0,0,W,H); x.strokeStyle='rgba(255,255,255,.05)'; x.lineWidth=3; for(var hy=-60;hy<H+100;hy+=194){ for(var hx=-56;hx<W+112;hx+=112){ x.beginPath(); x.moveTo(hx+56,hy); x.lineTo(hx+112,hy+32); x.lineTo(hx+112,hy+97); x.lineTo(hx+56,hy+129); x.lineTo(hx,hy+97); x.lineTo(hx,hy+32); x.closePath(); x.moveTo(hx+56,hy+129); x.lineTo(hx+56,hy+194); x.stroke(); } }
+    x.fillStyle='#000'; x.fillRect(0,0,W,H); x.strokeStyle='rgba(255,255,255,.08)'; x.lineWidth=3; for(var hy=-60;hy<H+100;hy+=194){ for(var hx=-56;hx<W+112;hx+=112){ x.beginPath(); x.moveTo(hx+56,hy); x.lineTo(hx+112,hy+32); x.lineTo(hx+112,hy+97); x.lineTo(hx+56,hy+129); x.lineTo(hx,hy+97); x.lineTo(hx,hy+32); x.closePath(); x.moveTo(hx+56,hy+129); x.lineTo(hx+56,hy+194); x.stroke(); } }
     x.fillStyle=O; x.fillRect(0,0,W,14);
     
     
