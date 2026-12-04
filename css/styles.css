@@ -1103,3 +1103,10 @@ html.cm-open,html.cm-open body{overflow:hidden}
 /* Pestañas del menú: solo se deslizan de lado */
 .cm-tabs{overflow-x:auto !important;overflow-y:hidden !important;touch-action:pan-x;overscroll-behavior-x:contain;align-items:stretch}
 .cm-tabs button::after{bottom:0 !important}
+.cm-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.cm-photo video::-webkit-media-controls,.cm-photo video::-webkit-media-controls-start-playback-button{display:none !important;-webkit-appearance:none}
+@media(min-width:900px){
+  .cm-hero2{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:center;padding:28px 20px 18px !important}
+  .cm-photo{aspect-ratio:1/1 !important}
+  .cm-tag2{margin-top:0 !important;font-size:clamp(40px,4vw,60px) !important;line-height:1.02 !important;max-width:6em}
+}
