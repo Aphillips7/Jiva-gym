@@ -955,3 +955,6 @@ html.cm-open,html.cm-open body{overflow:hidden}
 a.cl{display:inline-flex !important;align-items:center;gap:10px}a.cl .ci{width:18px;height:18px;flex:none;color:var(--orange)}
 .tk-actions{position:relative;z-index:3}.tk-wa,.tk-wa:hover,.tk-wa:active{background:var(--orange) !important;background-image:none !important;box-shadow:none !important}
 .fcard:hover{transform:none}
+.scat-go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(20px,1.8vw,26px);letter-spacing:.01em;color:#0a0203;border-bottom:3px solid var(--orange);padding-bottom:4px}
+.scat-go svg{width:.85em;height:.85em;color:var(--orange);transition:transform .3s}
+.scat:hover .scat-go svg{transform:translate(3px,-3px)}
