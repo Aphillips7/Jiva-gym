@@ -1099,3 +1099,4 @@ html.cm-open,html.cm-open body{overflow:hidden}
 .cm-total b{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:34px;color:#fff}
 .cm-send{width:100%;justify-content:center;margin-top:14px}
 .cm-clear{display:block;margin:12px auto 0;background:none;border:0;color:#8b8e94;font-family:"Inter Tight",sans-serif;font-size:14px;text-decoration:underline;cursor:pointer}
+.cm-list{padding-bottom:40px !important}

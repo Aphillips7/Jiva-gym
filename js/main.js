@@ -210,11 +210,14 @@
     });
     render();
     var btns=[].slice.call(tabs.querySelectorAll('button'));
-    btns.forEach(function(b){ b.addEventListener('click',function(){ var t=document.getElementById(b.dataset.t); sc.scrollTo({top:topOf(t)-tabs.offsetHeight-6,behavior:'smooth'}); }); });
-    function active(){ var y=sc.scrollTop+tabs.offsetHeight+40, cur=btns[0];
+    btns.forEach(function(b){ b.addEventListener('click',function(){ lockT=Date.now()+900; active(b); var t=document.getElementById(b.dataset.t); sc.scrollTo({top:topOf(t)-tabs.offsetHeight-6,behavior:'smooth'}); }); });
+    var lockT=0;
+    function active(force){ if(!force && Date.now()<lockT) return; var y=sc.scrollTop+tabs.offsetHeight+40, cur=btns[0];
       btns.forEach(function(b){ if(topOf(document.getElementById(b.dataset.t))<=y) cur=b; });
+      if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-6) cur=btns[btns.length-1];
+      if(force && force.nodeType) cur=force;
       btns.forEach(function(b){ var on=b===cur; if(on!==b.classList.contains('on')){ b.classList.toggle('on',on); if(on) tabs.scrollTo({left:b.offsetLeft-16,behavior:'smooth'}); } }); }
-    sc.addEventListener('scroll',function(){ requestAnimationFrame(active); },{passive:true});
+    sc.addEventListener('scroll',function(){ requestAnimationFrame(function(){active()}); },{passive:true});
     var pushed=false;
     function open(push){ M.classList.add('open'); M.setAttribute('aria-hidden','false'); H.classList.add('cm-open'); sc.scrollTop=0; active();
       if(push && location.hash!=='#menu-coffee'){ history.pushState({cm:1},'','#menu-coffee'); pushed=true; } }
