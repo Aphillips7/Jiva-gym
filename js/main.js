@@ -183,7 +183,7 @@
     sc.addEventListener('scroll',function(){ requestAnimationFrame(active); },{passive:true});
     var pushed=false;
     function open(push){ M.classList.add('open'); M.setAttribute('aria-hidden','false'); H.classList.add('cm-open'); sc.scrollTop=0; active();
-      if(push && location.hash!=='#menu-coffee'){ history.pushState({cm:1},'','#menu-coffee'); pushed=true; } M.querySelector('.cm-close').focus({preventScroll:true}); }
+      if(push && location.hash!=='#menu-coffee'){ history.pushState({cm:1},'','#menu-coffee'); pushed=true; } }
     function close(fromPop){ if(!M.classList.contains('open')) return; M.classList.remove('open'); M.setAttribute('aria-hidden','true'); H.classList.remove('cm-open');
       if(!fromPop){ if(pushed){ pushed=false; history.back(); } else if(location.hash==='#menu-coffee'){ history.replaceState(null,'',location.pathname+location.search); } } }
     document.querySelectorAll('[data-open-menu]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); open(true); }); });
