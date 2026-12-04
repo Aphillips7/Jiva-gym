@@ -170,7 +170,7 @@
       html+='<section class="cm-cat" id="'+id+'"><h3>'+esc(cat)+'</h3><div class="cm-grid">';
       its.forEach(function(i){
         var msg='Hola Jiva Coffee, quiero pedir: '+i.n+' ('+money(i.p)+').';
-        html+='<article class="cm-item"><img class="cm-img" src="'+i.i+'" alt="'+esc(i.n)+'" loading="lazy" width="300" height="300"><div class="cm-body"><h4>'+esc(i.n)+'</h4><p>'+esc(i.d)+'</p><div class="cm-row"><b>'+money(i.p)+'</b><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Pedir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div></article>';
+        html+='<article class="cm-item"><img class="cm-img" src="'+i.i+'" alt="'+esc(i.n)+'" loading="lazy" width="300" height="300"><div class="cm-body"><h4>'+esc(i.n)+'</h4><p>'+esc(i.d)+'</p><div class="cm-row"><b>'+money(i.p)+'</b><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener" aria-label="Pedir '+esc(i.n)+' por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a></div></div></article>';
       });
       html+='</div></section>';
     });
