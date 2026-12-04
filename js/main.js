@@ -483,27 +483,4 @@
     },'image/png');
   });
 
-  // ---------- Entrena: ver foto en grande ----------
-  (function(){
-    var z=document.getElementById('zoom'); if(!z) return;
-    var img=z.querySelector('img'), cap=z.querySelector('figcaption'), last=null, pushed=false;
-    function open(a){
-      last=a; img.src=a.getAttribute('href'); img.alt=(a.querySelector('img')||{}).alt||'';
-      cap.textContent=(a.querySelector('h3')||{}).textContent||'';
-      z.hidden=false; void z.offsetWidth; z.classList.add('on'); document.documentElement.classList.add('zoom-open');
-      try{ history.pushState({zoom:1},'','#foto'); pushed=true; }catch(e){}
-    }
-    function close(fromPop){
-      if(z.hidden) return;
-      z.classList.remove('on'); document.documentElement.classList.remove('zoom-open');
-      setTimeout(function(){ z.hidden=true; img.removeAttribute('src'); },250);
-      if(pushed && !fromPop){ pushed=false; history.back(); } else pushed=false;
-    }
-    document.querySelectorAll('[data-zoom]').forEach(function(a){
-      a.addEventListener('click',function(e){ e.preventDefault(); open(a); });
-    });
-    z.addEventListener('click',function(e){ if(e.target!==img) close(false); });
-    addEventListener('keydown',function(e){ if(e.key==='Escape') close(false); });
-    addEventListener('popstate',function(){ if(!z.hidden) close(true); });
-  })();
 })();
