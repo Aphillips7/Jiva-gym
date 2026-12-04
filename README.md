@@ -25,3 +25,25 @@ Abre `index.html` en el navegador.
 - Videos cortos para las tarjetas de "Entrena en Jiva Gym" (se reproducen al pasar el cursor; van en el atributo `data-video`).
 - Mapa real de Google Maps en la sección de ubicación.
 - Confirmar dirección y horario con el dueño.
+
+## Lista de interesados (pases de prueba)
+
+Cada pase de prueba que alguien genera puede guardarse automáticamente en una Hoja de Google del gimnasio (nombre, WhatsApp, día, hora, meta y código).
+
+1. Sigue los pasos que están al inicio de `extras/lista-interesados.gs`.
+2. Pega la URL `/exec` en `js/main.js` → `var LEADS_URL='...'`.
+
+Mientras `LEADS_URL` esté vacío, la web funciona igual y no envía nada.
+
+## Dominio propio (ej. jivagym.com)
+
+1. Comprar el dominio (Cloudflare o Namecheap, unos $10–15 al año).
+2. En el DNS del dominio, crear:
+   - Registros `A` para `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - Registro `CNAME` para `www` → `aphillips7.github.io`
+3. En GitHub: Settings → Pages → Custom domain → escribir el dominio y activar **Enforce HTTPS**.
+4. Cambiar `https://aphillips7.github.io/Jiva-gym/` por el dominio nuevo en `index.html` (etiquetas `og:`, `canonical` y datos de Google).
+
+## Vista previa al compartir
+
+`assets/img/og-jiva.jpg` (1200×630) es la imagen que aparece al mandar el link por WhatsApp, Facebook o Instagram.

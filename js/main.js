@@ -1,4 +1,6 @@
 (function(){
+  // Pega aquí la URL de la app web de Google Apps Script (ver extras/lista-interesados.gs). Vacío = desactivado.
+  var LEADS_URL='';
   // ---------- Intro (se muestra en cada carga, arranca cuando logo y letra están listos) ----------
   var intro=document.getElementById('intro'), H=document.documentElement;
   function markSeen(){ try{sessionStorage.setItem('jivaIntro',Date.now())}catch(e){} }
@@ -431,6 +433,9 @@
     document.getElementById('tTime').textContent=time;
     document.getElementById('tGoal').textContent=goal;
     window.__jivaPass={name:name,code:code,day:dayNum,time:time,goal:goal};
+    // Lista de interesados: guarda cada pase en la hoja de Google de Jiva (si está configurada)
+    if(LEADS_URL){ try{ var fd=new FormData(); fd.append('nombre',name); fd.append('whatsapp',phone); fd.append('dia',dayTxt); fd.append('hora',time); fd.append('meta',goal); fd.append('codigo',code);
+      fetch(LEADS_URL,{method:'POST',mode:'no-cors',body:fd}).catch(function(){}); }catch(e){} }
     var qr=document.getElementById('qr'); qr.innerHTML='';
     var payload='JIVA:'+code+':'+phone+':'+sel.value;
     if(window.QRCode){ new QRCode(qr,{text:payload,width:240,height:240,colorDark:'#0B0B0C',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M}); }
@@ -477,4 +482,28 @@
       var u=URL.createObjectURL(blob), l=document.createElement('a'); l.href=u; l.download=fname; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){URL.revokeObjectURL(u)},4000);
     },'image/png');
   });
+
+  // ---------- Entrena: ver foto en grande ----------
+  (function(){
+    var z=document.getElementById('zoom'); if(!z) return;
+    var img=z.querySelector('img'), cap=z.querySelector('figcaption'), last=null, pushed=false;
+    function open(a){
+      last=a; img.src=a.getAttribute('href'); img.alt=(a.querySelector('img')||{}).alt||'';
+      cap.textContent=(a.querySelector('h3')||{}).textContent||'';
+      z.hidden=false; void z.offsetWidth; z.classList.add('on'); document.documentElement.classList.add('zoom-open');
+      try{ history.pushState({zoom:1},'','#foto'); pushed=true; }catch(e){}
+    }
+    function close(fromPop){
+      if(z.hidden) return;
+      z.classList.remove('on'); document.documentElement.classList.remove('zoom-open');
+      setTimeout(function(){ z.hidden=true; img.removeAttribute('src'); },250);
+      if(pushed && !fromPop){ pushed=false; history.back(); } else pushed=false;
+    }
+    document.querySelectorAll('[data-zoom]').forEach(function(a){
+      a.addEventListener('click',function(e){ e.preventDefault(); open(a); });
+    });
+    z.addEventListener('click',function(e){ if(e.target!==img) close(false); });
+    addEventListener('keydown',function(e){ if(e.key==='Escape') close(false); });
+    addEventListener('popstate',function(){ if(!z.hidden) close(true); });
+  })();
 })();
