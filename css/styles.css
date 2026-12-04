@@ -1100,3 +1100,6 @@ html.cm-open,html.cm-open body{overflow:hidden}
 .cm-send{width:100%;justify-content:center;margin-top:14px}
 .cm-clear{display:block;margin:12px auto 0;background:none;border:0;color:#8b8e94;font-family:"Inter Tight",sans-serif;font-size:14px;text-decoration:underline;cursor:pointer}
 .cm-list{padding-bottom:40px !important}
+/* Pestañas del menú: solo se deslizan de lado */
+.cm-tabs{overflow-x:auto !important;overflow-y:hidden !important;touch-action:pan-x;overscroll-behavior-x:contain;align-items:stretch}
+.cm-tabs button::after{bottom:0 !important}
