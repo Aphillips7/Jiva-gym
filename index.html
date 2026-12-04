@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="assets/logo/jiva-gym-logo-horizontal.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=3e3f84f0">
+<link rel="stylesheet" href="css/styles.css?v=bd35e02b">
 </head>
 <body>
 
@@ -192,7 +192,7 @@
       <a class="store-btn" href="https://wa.me/50769554652?text=Hola%20Jiva%20Gym%2C%20quiero%20informaci%C3%B3n%20de%20la%20tienda" target="_blank" rel="noopener">Ir a la tienda <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
     </div>
     <div class="scats">
-      <a class="scat rv" href="https://wa.me/50769554652?text=Hola%20Jiva%20Gym%2C%20quiero%20ver%20el%20men%C3%BA%20de%20Jiva%20Coffee" target="_blank" rel="noopener">
+      <a class="scat rv" href="#menu-coffee" data-open-menu>
         <div class="scat-img photo">
           <img src="assets/img/tienda/coffee.jpg" alt="Coffee de Jiva Gym" loading="lazy">
           <video muted loop playsinline preload="none" src="assets/video/coffee.mp4"></video>
@@ -401,9 +401,32 @@
 </footer>
 
 
+
+<!-- MENÚ JIVA COFFEE -->
+<div class="cmenu" id="menuCoffee" role="dialog" aria-modal="true" aria-label="Menú de Jiva Coffee" aria-hidden="true">
+  <div class="cm-bar">
+    <button class="cm-close" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="cm-brand">JIVA <span>COFFEE</span></span>
+    <span class="cm-sp"></span>
+  </div>
+  <div class="cm-scroll" id="cmScroll">
+    <header class="cm-hero">
+      <img src="assets/img/tienda/coffee.jpg" alt="">
+      <div class="cm-hero-in">
+        <div class="cm-eyebrow">Jiva Coffee · Dentro de Jiva Gym</div>
+        <h2>El <span>menú</span></h2>
+        <p>Café, batidos y comida para antes o después de entrenar.</p>
+      </div>
+    </header>
+    <nav class="cm-tabs" id="cmTabs" aria-label="Categorías"></nav>
+    <div class="cm-list" id="cmList"></div>
+    <p class="cm-note">Precios en dólares, sujetos a cambio. También disponible en PedidosYa.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b id="toastT"></b><span id="toastS"></span></div><i class="toast-bar"></i></div>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/main.js?v=2ba36542"></script>
+<script src="js/main.js?v=f58f7188"></script>
 </body>
 </html>

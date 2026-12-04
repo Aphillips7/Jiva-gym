@@ -153,6 +153,46 @@
     });
   })();
 
+
+  // ---------- Menú de Jiva Coffee ----------
+  (function(){
+    var M=document.getElementById('menuCoffee'); if(!M) return;
+    var DATA={"order": ["Cafés y bebidas", "Bebidas frías", "Batidos", "Combos", "Salados saludables", "Derretidos y panadería", "Galletas"], "items": [{"c": "Galletas", "n": "Galletas chispas de chocolate", "d": "Ricas galletas recién horneadas de chispas de chocolate.", "p": 1.25}, {"c": "Combos", "n": "Pancakes proteicos full house", "d": "3 pancakes proteicos (huevo, avena, canela, proteína y banana) + huevo y bacon. Incluye una bebida (fría 12 oz o caliente 8 oz).", "p": 7.5}, {"c": "Combos", "n": "Pancakes full time power", "d": "3 pancakes, bacon y huevos revueltos. Incluye una bebida (fría 12 oz o caliente 8 oz).", "p": 6.5}, {"c": "Combos", "n": "Waffles hat trick", "d": "Omelette de jamón con queso, waffles y bacon. Incluye una bebida (fría 12 oz o caliente 8 oz).", "p": 7.5}, {"c": "Combos", "n": "Pancakes and drink", "d": "3 pancakes tradicionales y una bebida (fría 12 oz o caliente 8 oz).", "p": 5}, {"c": "Combos", "n": "Pancakes proteicos and drink", "d": "3 pancakes proteicos (proteína, canela, huevo y avena) y una bebida (fría 12 oz o caliente 8 oz).", "p": 6}, {"c": "Combos", "n": "Café con leche + empanada argentina", "d": "Empanada gourmet argentina con café con leche.", "p": 3.25}, {"c": "Combos", "n": "Café negro + empanada argentina", "d": "Café negro fuerte con una empanada gourmet argentina.", "p": 3}, {"c": "Combos", "n": "Emparedado de pechuga + batido de proteína", "d": "Emparedado de pechuga de pollo en pan de especias con un batido de proteína.", "p": 7}, {"c": "Combos", "n": "Fit and fresh", "d": "Ensalada César con una bebida fría a elegir: iced coffee, matcha o chai.", "p": 6.5}, {"c": "Combos", "n": "Antojo que te mereces", "d": "Emparedado de atún, pura proteína, con una bebida fría a elegir: iced coffee, matcha o chai.", "p": 5.99}, {"c": "Salados saludables", "n": "Empanadas argentinas gourmet", "d": "Rellenas de carne sazonada, crujientes por fuera y jugosas por dentro.", "p": 1.5}, {"c": "Salados saludables", "n": "Ensalada César", "d": "Lechuga fresca, pollo, crutones y aderezo César con queso parmesano.", "p": 5.75}, {"c": "Salados saludables", "n": "Wrap de pechuga de pollo", "d": "Tortilla rellena de pechuga de pollo, vegetales frescos y aderezo especial.", "p": 6.99}, {"c": "Salados saludables", "n": "Sándwich de pechuga de pollo", "d": "Pechuga de pollo, lechuga y salsas.", "p": 4.99}, {"c": "Salados saludables", "n": "Atún", "d": "Preparado con atún fresco, mayonesa y vegetales.", "p": 5.75}, {"c": "Derretidos y panadería", "n": "Sándwich de queso", "d": "Pan caliente con queso derretido, sencillo y delicioso.", "p": 2}, {"c": "Batidos", "n": "Batido de fresa", "d": "Frutas naturales, refrescante. 16 oz.", "p": 4.99}, {"c": "Batidos", "n": "Batido de guineo", "d": "Ideal para energía y recuperación.", "p": 4.99}, {"c": "Batidos", "n": "Batido de proteína poderoso", "d": "Batido de proteína de 16 oz.", "p": 4.99}, {"c": "Batidos", "n": "Batido whey protein", "d": "Proteína para mantener la estética y el cuidado de tu cuerpo. 16 oz.", "p": 5.5}, {"c": "Batidos", "n": "Batido de piña", "d": "Piña natural, delicioso y saludable. 16 oz.", "p": 5}, {"c": "Batidos", "n": "Batido de mango", "d": "Con frutas naturales frescas. 16 oz.", "p": 4.99}, {"c": "Batidos", "n": "Batido de frutos rojos", "d": "Mezcla natural de frutos rojos.", "p": 4.99}, {"c": "Cafés y bebidas", "n": "Café negro gourmet", "d": "Clásico café fuerte y aromático.", "p": 1.5}, {"c": "Cafés y bebidas", "n": "Café con leche gourmet", "d": "Equilibrio perfecto entre café y leche cremosa.", "p": 2}, {"c": "Cafés y bebidas", "n": "Latte gourmet", "d": "Espuma de leche y café en perfecta armonía.", "p": 2}, {"c": "Cafés y bebidas", "n": "Capuchino gourmet", "d": "Café con abundante leche espumosa, suave y cremoso.", "p": 2.5}, {"c": "Cafés y bebidas", "n": "Chocolate caliente gourmet", "d": "Bebida dulce y reconfortante de cacao.", "p": 2.5}, {"c": "Cafés y bebidas", "n": "Espresso", "d": "Shot intenso de café concentrado.", "p": 2.99}, {"c": "Cafés y bebidas", "n": "Matcha caliente", "d": "Té verde japonés, suave y energizante.", "p": 3.25}, {"c": "Cafés y bebidas", "n": "Chai caliente", "d": "Mezcla aromática de especias y té.", "p": 3.25}, {"c": "Cafés y bebidas", "n": "Mocaccino", "d": "Café gourmet con chocolate premium.", "p": 3.5}, {"c": "Bebidas frías", "n": "Iced coffee", "d": "Café frío, refrescante y energizante.", "p": 3.5}, {"c": "Bebidas frías", "n": "Matcha frío", "d": "Té verde frío, ligero y refrescante.", "p": 4}, {"c": "Bebidas frías", "n": "Chai frío", "d": "Té especiado frío, dulce y aromático.", "p": 4}]};
+    var WA='50769554652', tabs=document.getElementById('cmTabs'), list=document.getElementById('cmList'), sc=document.getElementById('cmScroll'), H=document.documentElement;
+    function topOf(el){ return el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop; }
+    function money(p){ return '$'+p.toFixed(2); }
+    function esc(t){ return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
+    var html='', th='';
+    DATA.order.forEach(function(cat,ci){
+      var its=DATA.items.filter(function(i){return i.c===cat}); if(!its.length) return;
+      var id='cm-'+ci;
+      th+='<button type="button" data-t="'+id+'">'+esc(cat)+'</button>';
+      html+='<section class="cm-cat" id="'+id+'"><h3>'+esc(cat)+'<small>'+its.length+'</small></h3>';
+      its.forEach(function(i){
+        var msg='Hola Jiva Coffee, quiero pedir: '+i.n+' ('+money(i.p)+').';
+        html+='<article class="cm-item"><div class="cm-txt"><h4>'+esc(i.n)+'</h4><p>'+esc(i.d)+'</p></div><div class="cm-side"><b>'+money(i.p)+'</b><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Pedir</a></div></article>';
+      });
+      html+='</section>';
+    });
+    tabs.innerHTML=th; list.innerHTML=html;
+    var btns=[].slice.call(tabs.querySelectorAll('button'));
+    btns.forEach(function(b){ b.addEventListener('click',function(){ var t=document.getElementById(b.dataset.t); sc.scrollTo({top:topOf(t)-tabs.offsetHeight-6,behavior:'smooth'}); }); });
+    function active(){ var y=sc.scrollTop+tabs.offsetHeight+40, cur=btns[0];
+      btns.forEach(function(b){ if(topOf(document.getElementById(b.dataset.t))<=y) cur=b; });
+      btns.forEach(function(b){ var on=b===cur; if(on!==b.classList.contains('on')){ b.classList.toggle('on',on); if(on) tabs.scrollTo({left:b.offsetLeft-16,behavior:'smooth'}); } }); }
+    sc.addEventListener('scroll',function(){ requestAnimationFrame(active); },{passive:true});
+    var pushed=false;
+    function open(push){ M.classList.add('open'); M.setAttribute('aria-hidden','false'); H.classList.add('cm-open'); sc.scrollTop=0; active();
+      if(push && location.hash!=='#menu-coffee'){ history.pushState({cm:1},'','#menu-coffee'); pushed=true; } M.querySelector('.cm-close').focus({preventScroll:true}); }
+    function close(fromPop){ if(!M.classList.contains('open')) return; M.classList.remove('open'); M.setAttribute('aria-hidden','true'); H.classList.remove('cm-open');
+      if(!fromPop){ if(pushed){ pushed=false; history.back(); } else if(location.hash==='#menu-coffee'){ history.replaceState(null,'',location.pathname+location.search); } } }
+    document.querySelectorAll('[data-open-menu]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); open(true); }); });
+    M.querySelector('.cm-close').addEventListener('click',function(){ close(false); });
+    addEventListener('keydown',function(e){ if(e.key==='Escape') close(false); });
+    addEventListener('popstate',function(){ if(location.hash==='#menu-coffee') open(false); else { pushed=false; close(true); } });
+    if(location.hash==='#menu-coffee') open(false);
+  })();
+
   // ---------- Menú celular ----------
   (function(){
     var b=document.getElementById('burger'), m=document.getElementById('mmenu'), H=document.documentElement; if(!b||!m) return;
