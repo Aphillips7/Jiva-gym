@@ -1110,3 +1110,11 @@ html.cm-open,html.cm-open body{overflow:hidden}
   .cm-photo{aspect-ratio:1/1 !important}
   .cm-tag2{margin-top:0 !important;font-size:clamp(40px,4vw,60px) !important;line-height:1.02 !important;max-width:6em}
 }
+
+/* Logo de Jiva Coffee en la barra del menú */
+.cm-brand{display:flex;align-items:center;gap:8px}
+.cm-brand img{height:44px;width:auto;display:block}
+.cm-bt{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:26px;line-height:1;color:#fff;letter-spacing:.01em}
+.cm-bt em{font-style:normal;color:#E8742A}
+.cm-brand>span:not(.cm-bt){color:inherit}
+.cm-brand .cm-bt{color:#fff !important}.cm-brand .cm-bt em{color:#E8742A !important}
