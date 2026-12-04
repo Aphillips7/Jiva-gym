@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="assets/logo/jiva-gym-logo-horizontal.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=92a064a9">
+<link rel="stylesheet" href="css/styles.css?v=b957149d">
 </head>
 <body>
 
@@ -410,21 +410,31 @@
     <span class="cm-sp"></span>
   </div>
   <div class="cm-scroll" id="cmScroll">
-    <header class="cm-hero">
-      <img src="assets/img/tienda/coffee.jpg" alt="">
-      <div class="cm-hero-in">
-        <p class="cm-tag">Entrena.<br><span>Recarga.</span><br>Repite.</p>
-      </div>
+    <header class="cm-hero2">
+      <div class="cm-photo"><img src="assets/img/tienda/coffee.jpg" alt="Café, jugo y pancakes de Jiva Coffee"></div>
+      <p class="cm-tag2">Entrena. <span>Recarga.</span> Repite.</p>
     </header>
     <nav class="cm-tabs" id="cmTabs" aria-label="Categorías"></nav>
     <div class="cm-list" id="cmList"></div>
     <p class="cm-note">Precios en dólares, sujetos a cambio. También disponible en PedidosYa.</p>
+  </div>
+  <button type="button" class="cm-bar2" id="cmBar"><span class="cm-bn"><i class="cm-bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i>Ver pedido · <span id="cmBarN">0 productos</span></span><b id="cmBarT">$0.00</b></button>
+  <div class="cm-sheet" id="cmSheet" aria-hidden="true">
+    <div class="cm-panel" role="dialog" aria-label="Tu pedido">
+      <div class="cm-ph"><h3>Tu pedido</h3><button type="button" class="cm-x" id="cmSheetClose" aria-label="Cerrar">✕</button></div>
+      <div class="cm-lines" id="cmLines"></div>
+      <label class="cm-field"><span>Nota (opcional)</span><input id="cmNote" type="text" maxlength="140" placeholder="Ej.: sin azúcar, leche deslactosada"></label>
+      <label class="cm-field"><span>Tu nombre (opcional)</span><input id="cmName" type="text" maxlength="60" placeholder="Para tener listo tu pedido"></label>
+      <div class="cm-total"><span>Total</span><b id="cmSheetT">$0.00</b></div>
+      <button type="button" class="btn btn-primary cm-send" id="cmSend">Enviar pedido por WhatsApp</button>
+      <button type="button" class="cm-clear" id="cmClear">Vaciar pedido</button>
+    </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b id="toastT"></b><span id="toastS"></span></div><i class="toast-bar"></i></div>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/main.js?v=7097cfc7"></script>
+<script src="js/main.js?v=761fe288"></script>
 </body>
 </html>

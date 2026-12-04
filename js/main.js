@@ -169,12 +169,46 @@
       th+='<button type="button" data-t="'+id+'">'+esc(cat)+'</button>';
       html+='<section class="cm-cat" id="'+id+'"><h3>'+esc(cat)+'</h3><div class="cm-grid">';
       its.forEach(function(i){
-        var msg='Hola Jiva Coffee, quiero pedir: '+i.n+' ('+money(i.p)+').';
-        html+='<article class="cm-item"><img class="cm-img" src="'+i.i+'" alt="'+esc(i.n)+'" loading="lazy" width="300" height="300"><div class="cm-body"><h4>'+esc(i.n)+'</h4><p>'+esc(i.d)+'</p><div class="cm-row"><b>'+money(i.p)+'</b><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener" aria-label="Pedir '+esc(i.n)+' por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a></div></div></article>';
+        var k=DATA.items.indexOf(i);
+        html+='<article class="cm-item" data-k="'+k+'"><img class="cm-img" src="'+i.i+'" alt="'+esc(i.n)+'" loading="lazy" width="300" height="300"><div class="cm-body"><h4>'+esc(i.n)+'</h4><p>'+esc(i.d)+'</p><div class="cm-row"><b>'+money(i.p)+'</b><div class="cm-ctrl" data-k="'+k+'"></div></div></div></article>';
       });
       html+='</div></section>';
     });
     tabs.innerHTML=th; list.innerHTML=html;
+    // --- Pedido (carrito) ---
+    var cart={}; try{ cart=JSON.parse(localStorage.getItem('jivaCart')||'{}')||{}; }catch(e){ cart={}; }
+    var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', MINUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+    var bar=document.getElementById('cmBar'), sheet=document.getElementById('cmSheet'), lines=document.getElementById('cmLines');
+    function saveCart(){ try{ localStorage.setItem('jivaCart',JSON.stringify(cart)); }catch(e){} }
+    function ctrlHTML(k){ var q=cart[k]||0; return q? '<div class="cm-step"><button type="button" data-a="-" data-k="'+k+'" aria-label="Quitar uno">'+MINUS+'</button><span>'+q+'</span><button type="button" data-a="+" data-k="'+k+'" aria-label="Agregar uno">'+PLUS+'</button></div>' : '<button type="button" class="cm-add" data-a="+" data-k="'+k+'" aria-label="Agregar '+esc(DATA.items[k].n)+'">'+PLUS+'</button>'; }
+    function totals(){ var n=0,t=0; Object.keys(cart).forEach(function(k){ n+=cart[k]; t+=cart[k]*DATA.items[k].p; }); return {n:n,t:t}; }
+    function render(){
+      M.querySelectorAll('.cm-ctrl').forEach(function(c){ c.innerHTML=ctrlHTML(c.dataset.k); });
+      var T=totals(); M.classList.toggle('has-cart',T.n>0);
+      document.getElementById('cmBarN').textContent=T.n+(T.n===1?' producto':' productos');
+      document.getElementById('cmBarT').textContent=money(T.t);
+      var lh=''; Object.keys(cart).forEach(function(k){ var it=DATA.items[k]; lh+='<div class="cm-line"><img src="'+it.i+'" alt=""><div class="cm-lt"><b>'+esc(it.n)+'</b><span>'+money(it.p*cart[k])+'</span></div><div class="cm-ctrl2">'+ctrlHTML(k)+'</div></div>'; });
+      lines.innerHTML=lh||'<p class="cm-empty">Tu pedido está vacío.</p>';
+      document.getElementById('cmSheetT').textContent=money(T.t);
+      if(!T.n) closeSheet();
+    }
+    function change(k,d){ cart[k]=(cart[k]||0)+d; if(cart[k]<=0) delete cart[k]; saveCart(); render(); }
+    M.addEventListener('click',function(e){ var b=e.target.closest('button[data-a]'); if(!b) return; change(b.dataset.k,b.dataset.a==='+'?1:-1); if(b.dataset.a==='+'&&navigator.vibrate) try{navigator.vibrate(8)}catch(_){}; });
+    function openSheet(){ sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); }
+    function closeSheet(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); }
+    bar.addEventListener('click',openSheet);
+    document.getElementById('cmSheetClose').addEventListener('click',closeSheet);
+    sheet.addEventListener('click',function(e){ if(e.target===sheet) closeSheet(); });
+    document.getElementById('cmClear').addEventListener('click',function(){ cart={}; saveCart(); render(); });
+    document.getElementById('cmSend').addEventListener('click',function(){
+      var T=totals(); if(!T.n) return;
+      var txt='Hola Jiva Coffee, quiero hacer este pedido:\n'; Object.keys(cart).forEach(function(k){ var it=DATA.items[k]; txt+='\n• '+cart[k]+'× '+it.n+' — '+money(it.p*cart[k]); });
+      txt+='\n\nTotal: '+money(T.t);
+      var nota=document.getElementById('cmNote').value.trim(), nom=document.getElementById('cmName').value.trim();
+      if(nota) txt+='\nNota: '+nota; if(nom) txt+='\nA nombre de: '+nom;
+      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
+    });
+    render();
     var btns=[].slice.call(tabs.querySelectorAll('button'));
     btns.forEach(function(b){ b.addEventListener('click',function(){ var t=document.getElementById(b.dataset.t); sc.scrollTo({top:topOf(t)-tabs.offsetHeight-6,behavior:'smooth'}); }); });
     function active(){ var y=sc.scrollTop+tabs.offsetHeight+40, cur=btns[0];
@@ -188,7 +222,7 @@
       if(!fromPop){ if(pushed){ pushed=false; history.back(); } else if(location.hash==='#menu-coffee'){ history.replaceState(null,'',location.pathname+location.search); } } }
     document.querySelectorAll('[data-open-menu]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); open(true); }); });
     M.querySelector('.cm-close').addEventListener('click',function(){ close(false); });
-    addEventListener('keydown',function(e){ if(e.key==='Escape') close(false); });
+    addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(sheet.classList.contains('open')) closeSheet(); else close(false); } });
     addEventListener('popstate',function(){ if(location.hash==='#menu-coffee') open(false); else { pushed=false; close(true); } });
     if(location.hash==='#menu-coffee') open(false);
   })();
