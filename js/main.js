@@ -106,8 +106,10 @@
     var v=document.querySelector('.hero-video'); if(!v) return;
     if(!matchMedia('(max-width: 859px)').matches) return;
     v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('muted',''); v.setAttribute('playsinline','');
-    v.src=v.dataset.src; v.preload='auto'; v.load();
-    function tryPlay(){ if(!v.paused) return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+    var u0=v.dataset.src||'';
+    function setSrc0(u){ v.src=u; v.preload='auto'; v.load(); tryPlay(); }
+    setSrc0(u0);
+    function tryPlay(){ if(!v.paused || !v.src) return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
     v.addEventListener('canplay',tryPlay,{once:true}); tryPlay();
     v.addEventListener('playing',function(){ v.classList.add('on'); });
     // Si el iPhone bloquea el autoplay (modo ahorro de batería), arranca con el primer toque o scroll
@@ -120,11 +122,18 @@
   // ---------- Video de portada en computadora ----------
   (function(){
     var v=document.querySelector('.hero-vd'); if(!v || !matchMedia('(min-width: 860px)').matches) return;
-    v.muted=true; v.playsInline=true; v.src=v.dataset.src; v.preload='auto'; v.load();
-    function tryPlay(){ if(!v.paused) return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
-    v.addEventListener('canplay',tryPlay,{once:true}); tryPlay();
+    v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    function tryPlay(){ if(!v.paused || !v.src) return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+    function setSrc(u){ v.src=u; v.preload='auto'; v.load(); tryPlay(); }
+    setSrc(v.dataset.src||'');
+    ['canplay','loadeddata'].forEach(function(ev){ v.addEventListener(ev,tryPlay); });
+    // Si el navegador bloquea el autoplay (p. ej. modo ahorro de batería), arranca con el primer movimiento, scroll o clic
+    ['pointermove','scroll','click','keydown','touchstart'].forEach(function(ev){ addEventListener(ev,function h(){ tryPlay(); if(!v.paused) removeEventListener(ev,h); },{passive:true}); });
     document.addEventListener('introdone',tryPlay);
     document.addEventListener('visibilitychange',function(){ if(!document.hidden) tryPlay(); });
+    addEventListener('pageshow',tryPlay);
+    // Si se queda trabado, reintenta
+    v.addEventListener('stalled',function(){ setTimeout(tryPlay,800); });
   })();
 
   // ---------- Botones de planes: llevan a Contáctanos con el plan elegido ----------
