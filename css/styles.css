@@ -958,7 +958,7 @@ a.cl{display:inline-flex !important;align-items:center;gap:10px}a.cl .ci{width:1
 .scat-go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(20px,1.8vw,26px);letter-spacing:.01em;color:#0a0203;border-bottom:3px solid var(--orange);padding-bottom:4px}
 .scat-go svg{width:.85em;height:.85em;color:var(--orange);transition:transform .3s}
 .scat:hover .scat-go svg{transform:translate(3px,-3px)}
-/* Portada en computadora: video horizontal a pantalla completa (tres tomas) */
+/* Portada en computadora: un solo video a pantalla completa */
 @media(min-width:860px){
   .hero-photo{left:0 !important;right:0 !important;width:100% !important;-webkit-mask-image:none !important;mask-image:none !important}
   .hero-photo .hero-vd{object-position:50% 50%;filter:none}
